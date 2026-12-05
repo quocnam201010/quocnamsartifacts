@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "quocnamssandbox:item/sabre"
+  },
+  "oversized_in_gui": true
+}

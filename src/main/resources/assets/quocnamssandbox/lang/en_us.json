@@ -1,0 +1,13 @@
+{
+  "itemGroup.quocnamssandbox": "Example Mod Tab",
+  "block.quocnamssandbox.example_block": "Example Block",
+  "item.quocnamssandbox.example_item": "Example Item",
+
+  "quocnamssandbox.configuration.title": "QuocnamsSandbox Configs",
+  "quocnamssandbox.configuration.section.quocnamssandbox.common.toml": "QuocnamsSandbox Configs",
+  "quocnamssandbox.configuration.section.quocnamssandbox.common.toml.title": "QuocnamsSandbox Configs",
+  "quocnamssandbox.configuration.items": "Item List",
+  "quocnamssandbox.configuration.logDirtBlock": "Log Dirt Block",
+  "quocnamssandbox.configuration.magicNumberIntroduction": "Magic Number Text",
+  "quocnamssandbox.configuration.magicNumber": "Magic Number"
+}
