@@ -1,6 +1,7 @@
 package com.quocnam;
 
 import com.quocnam.client.gui.WeaponHud;
+import com.quocnam.items.weapons.AquaticSacredBladeConditions;
 import com.quocnam.items.weapons.SabreConditions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -31,7 +32,10 @@ public class QuocnamsSandboxClient {
     @SubscribeEvent
     static void registerHudLayers(RegisterGuiLayersEvent event) {
         var weaponHud = new WeaponHud(Map.of(
-                ModItems.SABRE.getId(), new WeaponHud.ConditionDisplay(2, holder -> SabreConditions.evaluate(holder).count())
+                ModItems.SABRE.getId(),
+                new WeaponHud.ConditionDisplay(2, holder -> SabreConditions.evaluate(holder).count()),
+                ModItems.AQUATIC_SACRED_BLADE.getId(),
+                new WeaponHud.ConditionDisplay(2, holder -> AquaticSacredBladeConditions.evaluate(holder).count())
         ));
         event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_hud"), weaponHud::render);
     }
