@@ -1,6 +1,7 @@
 package com.quocnam;
 
-import com.quocnam.client.gui.SabreHud;
+import com.quocnam.client.gui.WeaponHud;
+import com.quocnam.items.weapons.SabreConditions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
@@ -12,6 +13,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+
+import java.util.Map;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = QuocnamsSandbox.MODID, dist = Dist.CLIENT)
@@ -27,7 +30,10 @@ public class QuocnamsSandboxClient {
 
     @SubscribeEvent
     static void registerHudLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_hud"), SabreHud::render);
+        var weaponHud = new WeaponHud(Map.of(
+                ModItems.SABRE.getId(), new WeaponHud.ConditionDisplay(2, holder -> SabreConditions.evaluate(holder).count())
+        ));
+        event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_hud"), weaponHud::render);
     }
 
     @SubscribeEvent
