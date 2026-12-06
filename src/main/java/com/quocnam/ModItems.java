@@ -1,5 +1,6 @@
 package com.quocnam;
 
+import com.quocnam.items.weapons.AquaticSacredBladeItem;
 import com.quocnam.items.weapons.SabreItem;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -31,6 +32,13 @@ public class ModItems {
     public static final DeferredItem<Item> SABRE = ITEMS.registerItem(
             "sabre",
             SabreItem::new,
+            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f).rarity(Rarity.UNCOMMON)
+    );
+
+
+    public static final DeferredItem<Item> AQUATIC_SACRED_BLADE = ITEMS.registerItem(
+            "aquatic_sacred_blade",
+            AquaticSacredBladeItem::new,
             props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f).rarity(Rarity.UNCOMMON)
     );
 }
