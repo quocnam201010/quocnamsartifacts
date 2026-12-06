@@ -2,6 +2,7 @@
   "itemGroup.quocnamssandbox": "Example Mod Tab",
   "block.quocnamssandbox.example_block": "Example Block",
   "item.quocnamssandbox.example_item": "Example Item",
+  "item.quocnamssandbox.sabre": "Sabre",
 
   "quocnamssandbox.configuration.title": "QuocnamsSandbox Configs",
   "quocnamssandbox.configuration.section.quocnamssandbox.common.toml": "QuocnamsSandbox Configs",
