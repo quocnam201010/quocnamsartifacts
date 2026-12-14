@@ -1,0 +1,28 @@
+package com.quocnam;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, QuocnamsSandbox.MODID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> QUOCNAMS_SANDBOX =
+            CREATIVE_MODE_TABS.register("quocnams_sandbox", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.quocnamssandbox"))
+                    .withTabsBefore(CreativeModeTabs.COMBAT)
+                    .icon(() -> ModItems.EXAMPLE_ITEM.get().getDefaultInstance())
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.EXAMPLE_ITEM.get());
+                        output.accept(ModItems.SABRE.get());
+                        output.accept(ModItems.AQUATIC_SACRED_BLADE.get());
+                    })
+                    .build());
+
+    private ModCreativeTabs() {
+    }
+}
