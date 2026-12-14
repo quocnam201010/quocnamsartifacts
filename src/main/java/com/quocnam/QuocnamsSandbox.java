@@ -44,13 +44,14 @@ public class QuocnamsSandbox {
 
 
 
-    // Creates a creative tab with the id "quocnamssandbox:example_tab" for the example item, that is placed after the combat tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> QUOCNAMS_SANDBOX = CREATIVE_MODE_TABS.register("quocnams_sandbox", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.quocnamssandbox")) //The language key for the title of your CreativeModeTab
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> ModItems.EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(ModItems.SABRE.get());
+                output.accept(ModItems.AQUATIC_SACRED_BLADE.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -93,9 +94,6 @@ public class QuocnamsSandbox {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(ModItems.AQUATIC_SACRED_BLADE);
-        }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModItems.EXAMPLE_BLOCK_ITEM);
         }
