@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.EXAMPLE_ITEM.get());
                         output.accept(ModItems.SABRE.get());
                         output.accept(ModItems.AQUATIC_SACRED_BLADE.get());
+                        output.accept(ModItems.SOUL_DEVOURER.get());
                     })
                     .build());
 

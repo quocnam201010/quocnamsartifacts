@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "quocnamssandbox:item/soul_devourer"
+  },
+  "oversized_in_gui": true
+}
