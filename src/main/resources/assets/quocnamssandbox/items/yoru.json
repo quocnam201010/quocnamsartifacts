@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "quocnamssandbox:item/yoru"
+  },
+  "oversized_in_gui": true
+}

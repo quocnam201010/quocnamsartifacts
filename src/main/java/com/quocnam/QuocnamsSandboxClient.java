@@ -4,6 +4,7 @@ import com.quocnam.client.gui.WeaponHud;
 import com.quocnam.items.weapons.AquaticSacredBladeItem;
 import com.quocnam.items.weapons.SabreItem;
 import com.quocnam.items.weapons.SoulDevourerItem;
+import com.quocnam.items.weapons.YoruItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
@@ -38,7 +39,9 @@ public class QuocnamsSandboxClient {
                 ModItems.AQUATIC_SACRED_BLADE.getId(),
                 new WeaponHud.ConditionDisplay(AquaticSacredBladeItem.MAX_CONDITIONS, AquaticSacredBladeItem::countConditions),
                 ModItems.SOUL_DEVOURER.getId(),
-                new WeaponHud.ConditionDisplay(SoulDevourerItem.MAX_STACKS, SoulDevourerItem::countStacks)
+                new WeaponHud.ConditionDisplay(SoulDevourerItem.MAX_STACKS, SoulDevourerItem::countStacks),
+                ModItems.YORU.getId(),
+                new WeaponHud.ConditionDisplay(YoruItem.MAX_CONDITIONS, YoruItem::countConditions)
         ));
         event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_hud"), weaponHud::render);
     }
