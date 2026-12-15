@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -60,7 +61,8 @@ public final class SoulDevourerItem extends Item {
 
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (attacker.level().isClientSide() || !attacker.isAlive() || !(target instanceof Mob)
+        boolean validTarget = target instanceof Mob || target instanceof Player;
+        if (attacker.level().isClientSide() || !attacker.isAlive() || !validTarget
                 || target == attacker || attacker.getMainHandItem() != stack) {
             return;
         }
