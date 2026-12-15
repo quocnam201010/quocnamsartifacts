@@ -15,9 +15,8 @@ public final class ModCreativeTabs {
             CREATIVE_MODE_TABS.register("quocnams_sandbox", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.quocnamssandbox"))
                     .withTabsBefore(CreativeModeTabs.COMBAT)
-                    .icon(() -> ModItems.EXAMPLE_ITEM.get().getDefaultInstance())
+                    .icon(() -> ModItems.SOUL_DEVOURER.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
-                        output.accept(ModItems.EXAMPLE_ITEM.get());
                         output.accept(ModItems.SABRE.get());
                         output.accept(ModItems.AQUATIC_SACRED_BLADE.get());
                         output.accept(ModItems.SOUL_DEVOURER.get());

@@ -49,7 +49,17 @@ neoForge {
     runs {
         client {
             client()
+            jvmArgument '-Xmx1G'
+            programArguments.addAll '--width', '1000'
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        client2 {
+            client()
+            gameDirectory = project.file('run/client2')
+            jvmArgument '-Xmx1G'
+            programArguments.addAll '--username', 'Dev2'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
