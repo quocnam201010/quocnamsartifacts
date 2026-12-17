@@ -3,11 +3,15 @@ package com.quocnam.client.majestica;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardWatchEventKinds;
 import java.time.LocalDateTime;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.zip.CRC32;
@@ -35,11 +39,50 @@ final class MajesticaAssets {
         }
     }
 
-    static Path findArchive(Path directory) throws IOException {
+    static Path awaitArchive(Path directory) throws IOException, InterruptedException {
         Files.createDirectories(directory);
-        boolean wrongVersion = false;
+        try (var watcher = directory.getFileSystem().newWatchService()) {
+            while (true) {
+                directory.register(watcher, StandardWatchEventKinds.ENTRY_CREATE, StandardWatchEventKinds.ENTRY_MODIFY);
+                Path archive = scanDirectory(directory);
+                while (archive == null) {
+                    var key = watcher.take();
+                    Thread.sleep(250); // Coalesce notifications from a browser writing a download.
+                    var changed = new LinkedHashSet<Path>();
+                    boolean overflow = false;
+                    for (var event : key.pollEvents()) {
+                        if (event.kind() == StandardWatchEventKinds.OVERFLOW) {
+                            overflow = true;
+                        } else {
+                            changed.add(directory.resolve((Path) event.context()));
+                        }
+                    }
+                    if (!key.reset()) {
+                        Files.createDirectories(directory);
+                        break;
+                    }
+                    archive = overflow ? scanDirectory(directory) : findArchive(changed);
+                }
+                if (archive != null) return archive;
+            }
+        } catch (UnsupportedOperationException unsupported) {
+            Path archive;
+            while ((archive = scanDirectory(directory)) == null) Thread.sleep(5000);
+            return archive;
+        }
+    }
+
+    private static Path scanDirectory(Path directory) throws IOException {
         try (var files = Files.newDirectoryStream(directory)) {
-            for (Path file : files) {
+            return findArchive(files);
+        }
+    }
+
+    private static Path findArchive(Iterable<Path> files) throws IOException {
+        boolean wrongVersion = false;
+        for (Path file : files) {
+            if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+            try {
                 String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
                 if (!name.endsWith(".zip") || !Files.isRegularFile(file)) continue;
                 if (Files.size(file) == INPUT_SIZE && INPUT_HASH.equals(hash(file))) return file;
@@ -50,6 +93,8 @@ final class MajesticaAssets {
                         // A browser may still be writing the ZIP.
                     }
                 }
+            } catch (NoSuchFileException ignored) {
+                // The download was renamed or removed before this event was processed.
             }
         }
         if (wrongVersion) throw new IOException("Expected Blades of Majestica 2.0.1 (xofWliUw)");

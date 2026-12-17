@@ -12,14 +12,11 @@ import net.minecraft.network.chat.Component;
 
 import java.io.IOException;
 import java.net.URI;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
 
 final class MajesticaScreen extends Screen {
     private final Runnable next;
-    private CompletableFuture<Boolean> check;
-    private int waitTicks;
-    private boolean reloading;
+    private Thread worker;
+    private boolean closed;
 
     MajesticaScreen(Runnable next) {
         super(label("title"));
@@ -57,37 +54,36 @@ final class MajesticaScreen extends Screen {
 
     @Override
     public void tick() {
-        if (reloading) return;
-        try {
-            if (check != null && check.isDone()) {
-                boolean installed = check.join();
-                check = null;
-                if (installed) {
-                    reloading = true;
+        if (worker != null || closed) return;
+        var directory = minecraft.getResourcePackDirectory();
+        worker = Thread.startVirtualThread(() -> {
+            try {
+                var archive = MajesticaAssets.awaitArchive(directory);
+                if (Thread.currentThread().isInterrupted()) return;
+                MajesticaAssets.install(archive, MajesticaPack.cache());
+                minecraft.execute(() -> {
+                    if (closed) return;
                     minecraft.reloadResourcePacks().whenCompleteAsync((unused, failure) -> {
+                        if (closed) return;
                         if (failure == null) next.run();
                         else failed(failure);
                     }, minecraft);
-                    return;
-                }
-                waitTicks = 20;
-            }
-            if (check == null && waitTicks-- <= 0) {
-                var directory = minecraft.getResourcePackDirectory();
-                check = CompletableFuture.supplyAsync(() -> {
-                    try {
-                        var archive = MajesticaAssets.findArchive(directory);
-                        if (archive == null) return false;
-                        MajesticaAssets.install(archive, MajesticaPack.cache());
-                        return true;
-                    } catch (IOException e) {
-                        throw new CompletionException(e);
-                    }
+                });
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            } catch (IOException | RuntimeException failure) {
+                minecraft.execute(() -> {
+                    if (!closed) failed(failure);
                 });
             }
-        } catch (CompletionException e) {
-            failed(e);
-        }
+        });
+    }
+
+    @Override
+    public void removed() {
+        closed = true;
+        if (worker != null) worker.interrupt();
+        super.removed();
     }
 
     private void failed(Throwable cause) {
