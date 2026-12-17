@@ -1,4 +1,10 @@
 {
+  "quocnamssandbox.majestica.title": "Blades of Majestica weapon visuals",
+  "quocnamssandbox.majestica.instructions": "Download version 2.0.1 from Modrinth and save the ZIP in this instance's resourcepacks folder. Waiting for the ZIP...",
+  "quocnamssandbox.majestica.page": "Open Blades of Majestica on Modrinth",
+  "quocnamssandbox.majestica.folder": "Open resourcepacks folder",
+  "quocnamssandbox.majestica.skip": "Skip for this launch",
+  "quocnamssandbox.majestica.failure": "Could not install version 2.0.1. Using iron sword visuals.",
   "itemGroup.quocnamssandbox": "Quocnam's Sandbox: Weapons",
   "block.quocnamssandbox.example_block": "Example Block",
   "item.quocnamssandbox.example_item": "Example Item",
