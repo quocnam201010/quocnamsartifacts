@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
-import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
@@ -79,25 +78,16 @@ final class MajesticaAssets {
     }
 
     private static Path findArchive(Iterable<Path> files) throws IOException {
-        boolean wrongVersion = false;
         for (Path file : files) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
             try {
                 String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
                 if (!name.endsWith(".zip") || !Files.isRegularFile(file)) continue;
                 if (Files.size(file) == INPUT_SIZE && INPUT_HASH.equals(hash(file))) return file;
-                if (name.contains("majestica")) {
-                    try (var zip = new ZipFile(file.toFile())) {
-                        wrongVersion |= zip.getEntry("pack.mcmeta") != null;
-                    } catch (ZipException ignored) {
-                        // A browser may still be writing the ZIP.
-                    }
-                }
             } catch (NoSuchFileException ignored) {
                 // The download was renamed or removed before this event was processed.
             }
         }
-        if (wrongVersion) throw new IOException("Expected Blades of Majestica 2.0.1 (xofWliUw)");
         return null;
     }
 
