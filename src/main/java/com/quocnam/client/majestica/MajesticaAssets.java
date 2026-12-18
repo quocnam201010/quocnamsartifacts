@@ -32,7 +32,9 @@ final class MajesticaAssets {
 
     static boolean validCache(Path path) {
         try {
-            return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE && hash(path).equals(CACHE_HASH);
+        // Temporary disabled
+        //    return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE && hash(path).equals(CACHE_HASH);
+            return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE;
         } catch (IOException ignored) {
             return false;
         }
