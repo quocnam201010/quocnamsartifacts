@@ -22,6 +22,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SOUL_DEVOURER.get());
                         output.accept(ModItems.YORU.get());
                         output.accept(ModItems.KATANA.get());
+                        output.accept(ModItems.WAKIZASHI.get());
                     })
                     .build());
 

@@ -28,7 +28,9 @@ final class MajesticaAssets {
             new Weapon("aquantic_sacred_blade", "aquantic_sacret_blade"),
             new Weapon("sabre", "sabre"),
             new Weapon("soul_devourer", "soul_collector"),
-            new Weapon("yoru", "yoru"));
+            new Weapon("yoru", "yoru"),
+            new Weapon("wakizashi", "wakizashi"),
+            new Weapon("katana", "katana"));
 
     static boolean validCache(Path path) {
         try {
