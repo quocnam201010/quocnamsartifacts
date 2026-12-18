@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.AQUATIC_SACRED_BLADE.get());
                         output.accept(ModItems.SOUL_DEVOURER.get());
                         output.accept(ModItems.YORU.get());
+                        output.accept(ModItems.KATANA.get());
                     })
                     .build());
 

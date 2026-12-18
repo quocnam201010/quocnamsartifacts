@@ -1,9 +1,6 @@
 package com.quocnam;
 
-import com.quocnam.items.weapons.AquaticSacredBladeItem;
-import com.quocnam.items.weapons.SabreItem;
-import com.quocnam.items.weapons.SoulDevourerItem;
-import com.quocnam.items.weapons.YoruItem;
+import com.quocnam.items.weapons.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -57,5 +54,12 @@ public class ModItems {
             "yoru",
             YoruItem::new,
             props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -3.9f).rarity(Rarity.UNCOMMON)
+    );
+    public static final DeferredItem<Item> KATANA = ITEMS.registerItem(
+            "katana",
+            KatanaItem::new,
+            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f)
+                    .rarity(Rarity.UNCOMMON)
+                    .useCooldown(2.0F)
     );
 }
