@@ -1,6 +1,9 @@
 {
-  "quocnamssandbox.majestica.title": "Blades of Majestica weapon visuals",
-  "quocnamssandbox.majestica.instructions": "Download version 2.0.1 from Modrinth and save the ZIP in this instance's resourcepacks folder. Waiting for the ZIP...",
+  "quocnamssandbox.majestica.title": "Quocnam's Sandbox use textures from Blades of Majestica resourcepack.",
+  "quocnamssandbox.majestica.instructions": "Download version 2.0.1 from Modrinth and save the ZIP in this instance's resourcepacks folder.",
+  "quocnamssandbox.majestica.notes": "Note: You don't need to enable Blade of Majestica resourcepack.",
+  "quocnamssandbox.majestica.waiting": "Waiting for the ZIP...",
+  "quocnamssandbox.majestica.notrecommended": "Not recommended",
   "quocnamssandbox.majestica.page": "Open Blades of Majestica on Modrinth",
   "quocnamssandbox.majestica.folder": "Open resourcepacks folder",
   "quocnamssandbox.majestica.skip": "Skip for this launch",

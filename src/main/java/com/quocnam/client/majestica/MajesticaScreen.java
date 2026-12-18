@@ -2,13 +2,17 @@ package com.quocnam.client.majestica;
 
 import com.mojang.blaze3d.Blaze3D;
 import com.quocnam.QuocnamsSandbox;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.layouts.FrameLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 
 import java.io.IOException;
 import java.net.URI;
@@ -23,7 +27,7 @@ final class MajesticaScreen extends Screen {
         this.next = next;
     }
 
-    private static Component label(String key) {
+    private static MutableComponent label(String key) {
         return Component.translatable("quocnamssandbox.majestica." + key);
     }
 
@@ -32,11 +36,14 @@ final class MajesticaScreen extends Screen {
         var layout = LinearLayout.vertical().spacing(6);
         layout.defaultCellSetting().alignHorizontallyCenter();
         layout.addChild(new MultiLineTextWidget(title, font));
-        layout.addChild(new MultiLineTextWidget(label("instructions"), font).setMaxWidth(width - 28).setCentered(true));
-        layout.addChild(Button.builder(label("page"), b -> Blaze3D.openUri(URI.create(
+        layout.addChild(new MultiLineTextWidget(label("instructions").withStyle(ChatFormatting.BOLD), font).setMaxWidth(width - 100).setCentered(true));
+        layout.addChild(new MultiLineTextWidget(Component.empty(), font));
+        layout.addChild(new MultiLineTextWidget(label("notes").withColor(TextColor.YELLOW), font).setMaxWidth(width - 100).setCentered(true));
+        layout.addChild(new MultiLineTextWidget(label("waiting"), font).setMaxWidth(width - 100).setCentered(true));
+        layout.addChild(Button.builder(label("page").withColor(TextColor.GREEN), b -> Blaze3D.openUri(URI.create(
                 "https://modrinth.com/resourcepack/blades-of-majestica"))).width(230).build());
         layout.addChild(Button.builder(label("folder"), b -> Blaze3D.openPath(minecraft.getResourcePackDirectory())).width(230).build());
-        layout.addChild(Button.builder(label("skip"), b -> skip()).width(230).build());
+        layout.addChild(Button.builder(label("skip"), b -> skip()).tooltip(Tooltip.create(label("notrecommended").withColor(TextColor.RED))).width(230).build());
         layout.arrangeElements();
         FrameLayout.centerInRectangle(layout, getRectangle());
         layout.visitWidgets(this::addRenderableWidget);
