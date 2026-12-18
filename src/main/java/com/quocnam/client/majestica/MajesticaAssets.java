@@ -95,6 +95,9 @@ final class MajesticaAssets {
         Files.createDirectories(cache.getParent());
         Path temp = Files.createTempFile(cache.getParent(), "majestica-", ".tmp");
         try {
+            if (Files.size(archive) != INPUT_SIZE || !INPUT_HASH.equals(hash(archive))) {
+                throw new IOException("Blades of Majestica input failed integrity check");
+            }
             try (var source = new ZipFile(archive.toFile());
                  var out = new ZipOutputStream(Files.newOutputStream(temp))) {
                 write(out, "pack.mcmeta", "{\"pack\":{\"description\":\"Blades of Majestica\",\"min_format\":[97,1],\"max_format\":[97,1]}}".getBytes(StandardCharsets.UTF_8));
