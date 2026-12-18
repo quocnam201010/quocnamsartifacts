@@ -17,6 +17,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
+import java.util.List;
 import java.util.Map;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
@@ -35,13 +36,15 @@ public class QuocnamsSandboxClient {
     static void registerHudLayers(RegisterGuiLayersEvent event) {
         var weaponHud = new WeaponHud(Map.of(
                 ModItems.SABRE.getId(),
-                new WeaponHud.ConditionDisplay(SabreItem.MAX_CONDITIONS, SabreItem::countConditions),
+                List.of(new WeaponHud.ConditionDisplay(SabreItem.MAX_CONDITIONS, SabreItem::countConditions)),
                 ModItems.AQUATIC_SACRED_BLADE.getId(),
-                new WeaponHud.ConditionDisplay(AquaticSacredBladeItem.MAX_CONDITIONS, AquaticSacredBladeItem::countConditions),
+                List.of(
+                        new WeaponHud.ConditionDisplay(AquaticSacredBladeItem.MAX_CONDITIONS, AquaticSacredBladeItem::countConditions)
+                ),
                 ModItems.SOUL_DEVOURER.getId(),
-                new WeaponHud.ConditionDisplay(SoulDevourerItem.MAX_STACKS, SoulDevourerItem::countStacks),
+                List.of(new WeaponHud.ConditionDisplay(SoulDevourerItem.MAX_STACKS, SoulDevourerItem::countStacks)),
                 ModItems.YORU.getId(),
-                new WeaponHud.ConditionDisplay(YoruItem.MAX_CONDITIONS, YoruItem::countConditions)
+                List.of(new WeaponHud.ConditionDisplay(YoruItem.MAX_CONDITIONS, YoruItem::countConditions))
         ));
         event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_hud"), weaponHud::render);
     }
