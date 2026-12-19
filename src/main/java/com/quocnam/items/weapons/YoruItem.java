@@ -2,9 +2,12 @@ package com.quocnam.items.weapons;
 
 import com.quocnam.ModItems;
 import com.quocnam.QuocnamsSandbox;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,6 +18,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,7 +38,9 @@ public final class YoruItem extends Item {
             Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "yoru_strength_speed");
 
     public YoruItem(Properties properties) {
-        super(properties);
+        super(properties.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 1000, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 9F, -3.9f)
+                .rarity(Rarity.EPIC)
+                .component(DataComponents.MINIMUM_ATTACK_CHARGE, 0.80F));
     }
 
     public static int countConditions(LivingEntity holder) {

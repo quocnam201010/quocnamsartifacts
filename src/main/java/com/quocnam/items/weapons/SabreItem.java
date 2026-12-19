@@ -3,12 +3,16 @@ package com.quocnam.items.weapons;
 import com.quocnam.ModItems;
 import com.quocnam.QuocnamsSandbox;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,7 +32,8 @@ public final class SabreItem extends Item {
             2.0, AttributeModifier.Operation.ADD_VALUE);
 
     public SabreItem(Properties properties) {
-        super(properties);
+        super(properties.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f)
+                .rarity(Rarity.UNCOMMON));
     }
 
     @SubscribeEvent
