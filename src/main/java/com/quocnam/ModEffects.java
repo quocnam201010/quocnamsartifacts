@@ -1,6 +1,6 @@
 package com.quocnam;
 
-import com.quocnam.MobEffects.AquaticStrengthEffect;
+import com.quocnam.mobeffects.AquaticStrengthEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.neoforged.neoforge.registries.DeferredHolder;

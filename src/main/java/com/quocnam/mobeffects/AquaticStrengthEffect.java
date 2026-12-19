@@ -1,4 +1,4 @@
-package com.quocnam.MobEffects;
+package com.quocnam.mobeffects;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
