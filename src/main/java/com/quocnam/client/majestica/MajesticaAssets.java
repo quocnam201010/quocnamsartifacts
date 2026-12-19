@@ -109,9 +109,9 @@ final class MajesticaAssets {
                     String model = "models/item/" + weapon.model + ".json";
                     String texture = "textures/item/" + weapon.texture + ".png";
                     String original = new String(read(source, model), StandardCharsets.UTF_8);
-                    String patched = original.replace("\"item/" + weapon.texture + "\"", "\"quocnamssandbox:item/" + weapon.texture + "\"");
-                    write(out, "assets/quocnamssandbox/" + model, patched.getBytes(StandardCharsets.UTF_8));
-                    write(out, "assets/quocnamssandbox/" + texture, read(source, texture));
+                    String patched = original.replace("\"item/" + weapon.texture + "\"", "\"quocnamsartifacts:item/" + weapon.texture + "\"");
+                    write(out, "assets/quocnamsartifacts/" + model, patched.getBytes(StandardCharsets.UTF_8));
+                    write(out, "assets/quocnamsartifacts/" + texture, read(source, texture));
                 }
             }
             if (!validCache(temp)) throw new IOException("Generated weapon pack failed integrity check");

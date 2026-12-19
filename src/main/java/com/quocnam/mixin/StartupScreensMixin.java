@@ -15,7 +15,7 @@ import java.util.function.Function;
 @Mixin(Gui.class)
 abstract class StartupScreensMixin {
     @Inject(method = "addInitialScreens", at = @At("HEAD"))
-    private void quocnamssandbox$addInstaller(List<Function<Runnable, Screen>> screens, CallbackInfoReturnable<Boolean> result) {
+    private void quocnamsartifacts$addInstaller(List<Function<Runnable, Screen>> screens, CallbackInfoReturnable<Boolean> result) {
         MajesticaPack.addInstaller(screens);
     }
 }

@@ -1,7 +1,7 @@
 package com.quocnam.items.weapons;
 
 import com.quocnam.ModItems;
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -29,13 +29,13 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-@EventBusSubscriber(modid = QuocnamsSandbox.MODID)
+@EventBusSubscriber(modid = QuocnamsArtifacts.MODID)
 public final class SoulDevourerItem extends Item {
     public static final int MAX_STACKS = 5;
     private static final int DAMAGE_PER_STACK = 2;
     private static final int STACK_DURATION_TICKS = 100;
     private static final Identifier BONUS_ID =
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "soul_devourer_bonus");
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "soul_devourer_bonus");
     private static final StreamCodec<RegistryFriendlyByteBuf, Combo> COMBO_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, Combo::stacks,
             ByteBufCodecs.VAR_LONG, Combo::expiresAt,
@@ -57,7 +57,7 @@ public final class SoulDevourerItem extends Item {
     @SubscribeEvent
     public static void registerAttachment(RegisterEvent event) {
         event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
-                Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "soul_devourer_combo"),
+                Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "soul_devourer_combo"),
                 () -> COMBO);
     }
 

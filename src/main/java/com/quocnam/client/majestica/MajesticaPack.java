@@ -1,6 +1,6 @@
 package com.quocnam.client.majestica;
 
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.FilePackResources;
@@ -22,12 +22,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-@EventBusSubscriber(modid = QuocnamsSandbox.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = QuocnamsArtifacts.MODID, value = Dist.CLIENT)
 public final class MajesticaPack {
     static boolean skipped;
 
     static Path cache() {
-        return FMLPaths.GAMEDIR.get().resolve("quocnamssandbox/majestica-2.0.1.zip");
+        return FMLPaths.GAMEDIR.get().resolve("quocnamsartifacts/majestica-2.0.1.zip");
     }
 
     public static void addInstaller(List<Function<Runnable, Screen>> screens) {
@@ -42,10 +42,10 @@ public final class MajesticaPack {
             if (!skipped && MajesticaAssets.validCache(cache())) {
                 resources = new FilePackResources.FileResourcesSupplier(cache());
             } else {
-                var jar = ModList.get().getModFileById(QuocnamsSandbox.MODID).getFile().getContents();
+                var jar = ModList.get().getModFileById(QuocnamsArtifacts.MODID).getFile().getContents();
                 resources = new JarContentsPackResources.JarContentsResourcesSupplier(jar, "majestica_fallback");
             }
-            var location = new PackLocationInfo("quocnamssandbox/weapon_visuals", Component.literal("Weapon visuals"), PackSource.BUILT_IN, Optional.empty());
+            var location = new PackLocationInfo("quocnamsartifacts/weapon_visuals", Component.literal("Weapon visuals"), PackSource.BUILT_IN, Optional.empty());
             var selection = new PackSelectionConfig(true, Pack.Position.BOTTOM, false);
             var pack = Pack.readMetaAndCreate(location, resources, PackType.CLIENT_RESOURCES, selection);
             if (pack != null) accept.accept(pack.hidden());

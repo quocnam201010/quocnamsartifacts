@@ -9,11 +9,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, QuocnamsSandbox.MODID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, QuocnamsArtifacts.MODID);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> QUOCNAMS_SANDBOX =
-            CREATIVE_MODE_TABS.register("quocnams_sandbox", () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.quocnamssandbox"))
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> QUOCNAMS_ARTIFACTS =
+            CREATIVE_MODE_TABS.register("quocnams_artifacts", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.quocnamsartifacts"))
                     .withTabsBefore(CreativeModeTabs.COMBAT)
                     .icon(() -> ModItems.SOUL_DEVOURER.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {

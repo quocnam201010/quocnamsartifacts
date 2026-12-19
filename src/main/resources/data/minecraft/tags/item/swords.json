@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "quocnamssandbox:sabre",
-    "quocnamssandbox:aquatic_sacred_blade",
-    "quocnamssandbox:soul_devourer",
-    "quocnamssandbox:yoru",
-    "quocnamssandbox:katana",
-    "quocnamssandbox:wakizashi",
-    "quocnamssandbox:wakizashib"
+    "quocnamsartifacts:sabre",
+    "quocnamsartifacts:aquatic_sacred_blade",
+    "quocnamsartifacts:soul_devourer",
+    "quocnamsartifacts:yoru",
+    "quocnamsartifacts:katana",
+    "quocnamsartifacts:wakizashi",
+    "quocnamsartifacts:wakizashib"
 
   ]
 }

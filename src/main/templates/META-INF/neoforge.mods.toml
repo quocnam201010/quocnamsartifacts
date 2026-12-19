@@ -87,4 +87,4 @@ Example mod description.
 #openGLVersion="[3.2,)"
 
 [[mixins]]
-config="quocnamssandbox.mixins.json"
+config="quocnamsartifacts.mixins.json"

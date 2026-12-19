@@ -1,6 +1,6 @@
 package com.quocnam.client.gui;
 
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,9 +17,9 @@ import java.util.function.ToIntFunction;
 
 public final class WeaponHud {
     public static final Identifier DEFAULT_BAR_BACKGROUND =
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "green_background_short");
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "green_background_short");
     public static final Identifier DEFAULT_BAR_PROGRESS =
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "green_progress_short");
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "green_progress_short");
 
     public record ConditionDisplay(
             int maxConditions,

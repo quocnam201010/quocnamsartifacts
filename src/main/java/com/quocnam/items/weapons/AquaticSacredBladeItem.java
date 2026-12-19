@@ -3,7 +3,7 @@ package com.quocnam.items.weapons;
 import com.mojang.serialization.Codec;
 import com.quocnam.ModEffects;
 import com.quocnam.ModItems;
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -20,7 +20,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
@@ -35,16 +34,16 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-@EventBusSubscriber(modid = QuocnamsSandbox.MODID)
+@EventBusSubscriber(modid = QuocnamsArtifacts.MODID)
 public final class AquaticSacredBladeItem extends Item {
     public static final int MAX_CONDITIONS = 2;
     public static final int MAX_CHARGES = 300;
     private static final int AQUATIC_STRENGTH_DURATION_TICKS = 3600;
     private static final AttributeModifier WET_BONUS = new AttributeModifier(
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "aquatic_sacred_blade_wet"),
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "aquatic_sacred_blade_wet"),
             2.0, AttributeModifier.Operation.ADD_VALUE);
     private static final AttributeModifier OCEAN_BONUS = new AttributeModifier(
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "aquatic_sacred_blade_ocean"),
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "aquatic_sacred_blade_ocean"),
             2.0, AttributeModifier.Operation.ADD_VALUE);
     private static final AttachmentType<Integer> CHARGES = AttachmentType.builder(() -> 0)
             .serialize(Codec.INT.fieldOf("charges"))
@@ -59,7 +58,7 @@ public final class AquaticSacredBladeItem extends Item {
     @SubscribeEvent
     public static void registerAttachment(RegisterEvent event) {
         event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
-                Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "aquatic_sacred_blade_charges"),
+                Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "aquatic_sacred_blade_charges"),
                 () -> CHARGES);
     }
 

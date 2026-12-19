@@ -1,7 +1,7 @@
 package com.quocnam.items.weapons;
 
 import com.quocnam.ModItems;
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -21,14 +21,14 @@ import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-@EventBusSubscriber(modid = QuocnamsSandbox.MODID)
+@EventBusSubscriber(modid = QuocnamsArtifacts.MODID)
 public final class SabreItem extends Item {
     public static final int MAX_CONDITIONS = 2;
     private static final AttributeModifier BIOME_BONUS = new AttributeModifier(
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_biome"),
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "sabre_biome"),
             2.0, AttributeModifier.Operation.ADD_VALUE);
     private static final AttributeModifier RIDING_BONUS = new AttributeModifier(
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_riding"),
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "sabre_riding"),
             2.0, AttributeModifier.Operation.ADD_VALUE);
 
     public SabreItem(Properties properties) {

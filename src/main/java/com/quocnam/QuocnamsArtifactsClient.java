@@ -21,11 +21,11 @@ import java.util.List;
 import java.util.Map;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
-@Mod(value = QuocnamsSandbox.MODID, dist = Dist.CLIENT)
+@Mod(value = QuocnamsArtifacts.MODID, dist = Dist.CLIENT)
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-@EventBusSubscriber(modid = QuocnamsSandbox.MODID, value = Dist.CLIENT)
-public class QuocnamsSandboxClient {
-    public QuocnamsSandboxClient(ModContainer container) {
+@EventBusSubscriber(modid = QuocnamsArtifacts.MODID, value = Dist.CLIENT)
+public class QuocnamsArtifactsClient {
+    public QuocnamsArtifactsClient(ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
@@ -47,13 +47,13 @@ public class QuocnamsSandboxClient {
                 ModItems.YORU.getId(),
                 List.of(new WeaponHud.ConditionDisplay(YoruItem.MAX_CONDITIONS, YoruItem::countConditions))
         ));
-        event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "sabre_hud"), weaponHud::render);
+        event.registerAboveAll(Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "sabre_hud"), weaponHud::render);
     }
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
-        QuocnamsSandbox.LOGGER.info("HELLO FROM CLIENT SETUP");
-        QuocnamsSandbox.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        QuocnamsArtifacts.LOGGER.info("HELLO FROM CLIENT SETUP");
+        QuocnamsArtifacts.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
 }

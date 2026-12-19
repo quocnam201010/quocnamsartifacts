@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "quocnamssandbox:item/yoru"
+    "model": "quocnamsartifacts:item/aquantic_sacred_blade"
   },
   "oversized_in_gui": true
 }

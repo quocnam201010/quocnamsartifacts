@@ -1,7 +1,7 @@
 package com.quocnam.items.weapons;
 
 import com.quocnam.ModItems;
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
 import net.minecraft.resources.Identifier;
@@ -28,14 +28,14 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@EventBusSubscriber(modid = QuocnamsSandbox.MODID)
+@EventBusSubscriber(modid = QuocnamsArtifacts.MODID)
 public final class YoruItem extends Item {
     public static final int MAX_CONDITIONS = 2;
     private static final int DURATION_SYNC_INTERVAL_TICKS = 100;
     private static final Identifier DAMAGE_BONUS_ID =
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "yoru_strength_damage");
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "yoru_strength_damage");
     private static final Identifier SPEED_BONUS_ID =
-            Identifier.fromNamespaceAndPath(QuocnamsSandbox.MODID, "yoru_strength_speed");
+            Identifier.fromNamespaceAndPath(QuocnamsArtifacts.MODID, "yoru_strength_speed");
 
     public YoruItem(Properties properties) {
         super(properties.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 1000, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 9F, -3.9f)

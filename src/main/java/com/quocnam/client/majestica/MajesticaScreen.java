@@ -1,7 +1,7 @@
 package com.quocnam.client.majestica;
 
 import com.mojang.blaze3d.Blaze3D;
-import com.quocnam.QuocnamsSandbox;
+import com.quocnam.QuocnamsArtifacts;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
@@ -28,7 +28,7 @@ final class MajesticaScreen extends Screen {
     }
 
     private static MutableComponent label(String key) {
-        return Component.translatable("quocnamssandbox.majestica." + key);
+        return Component.translatable("quocnamsartifacts.majestica." + key);
     }
 
     @Override
@@ -94,7 +94,7 @@ final class MajesticaScreen extends Screen {
     }
 
     private void failed(Throwable cause) {
-        QuocnamsSandbox.LOGGER.warn("Could not install Blades of Majestica 2.0.1", cause);
+        QuocnamsArtifacts.LOGGER.warn("Could not install Blades of Majestica 2.0.1", cause);
         SystemToast.add(
                 minecraft.gui.toastManager(), SystemToast.SystemToastId.PACK_LOAD_FAILURE,
                 title, label("failure"));

@@ -18,16 +18,16 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
-@Mod(QuocnamsSandbox.MODID)
-public class QuocnamsSandbox {
+@Mod(QuocnamsArtifacts.MODID)
+public class QuocnamsArtifacts {
     // Define mod id in a common place for everything to reference
-    public static final String MODID = "quocnamssandbox";
+    public static final String MODID = "quocnamsartifacts";
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
-    public QuocnamsSandbox(IEventBus modEventBus, ModContainer modContainer) {
+    public QuocnamsArtifacts(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -41,7 +41,7 @@ public class QuocnamsSandbox {
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (QuocnamsSandbox) to respond directly to events.
+        // Note that this is necessary if and only if we want *this* class (QuocnamsArtifacts) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
