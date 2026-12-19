@@ -21,7 +21,7 @@ import java.util.zip.ZipOutputStream;
 
 final class MajesticaAssets {
     private static final String INPUT_HASH = "ee0ba3556e197cdfa1354363c59d58774dd465f453606e585e91907ed049573ae9cd3b82951cc32b56439dc125ef3a80efe6f98fb487d08d81b316028efcbb36";
-    private static final String CACHE_HASH = "c222374cfae3e3907d4ea5fcd1707b55ccba3f44646372ca52e9a4074a8e7e8e1e6af06807230d8a2d3b5d9cb61a981b355b51a5b0487514d725d91f37c2303e";
+    private static final String CACHE_HASH = "bb1730196eefe7f040dfbc2fad1cf9f317206eba6646871999596cf2ee965a14e8830d2d7e711dade52cb50a377fe882851854a5bea424c09986165ef0d85016";
     private static final long INPUT_SIZE = 2097738;
     private record Weapon(String model, String texture) {}
     private static final List<Weapon> WEAPONS = List.of(
@@ -34,9 +34,7 @@ final class MajesticaAssets {
 
     static boolean validCache(Path path) {
         try {
-        // Temporary disabled
-        //    return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE && hash(path).equals(CACHE_HASH);
-            return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE;
+           return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE && hash(path).equals(CACHE_HASH);
         } catch (IOException ignored) {
             return false;
         }
