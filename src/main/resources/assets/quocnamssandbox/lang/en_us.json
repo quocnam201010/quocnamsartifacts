@@ -17,6 +17,7 @@
   "item.quocnamssandbox.yoru": "Yoru",
   "item.quocnamssandbox.katana": "Katana",
   "item.quocnamssandbox.wakizashi": "Wakizashi",
+  "effect.quocnamssandbox.aquatic_strength": "Aquatic Strength",
 
   "quocnamssandbox.configuration.title": "QuocnamsSandbox Configs",
   "quocnamssandbox.configuration.section.quocnamssandbox.common.toml": "QuocnamsSandbox Configs",

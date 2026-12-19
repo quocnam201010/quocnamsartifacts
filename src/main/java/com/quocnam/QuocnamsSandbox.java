@@ -35,6 +35,8 @@ public class QuocnamsSandbox {
         ModItems.BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ModItems.ITEMS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so mob effects get registered
+        ModEffects.MOB_EFFECTS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 
