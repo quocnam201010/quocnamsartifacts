@@ -39,7 +39,7 @@ public class ModItems {
     public static final DeferredItem<Item> AQUATIC_SACRED_BLADE = ITEMS.registerItem(
             "aquatic_sacred_blade",
             AquaticSacredBladeItem::new,
-            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f).rarity(Rarity.UNCOMMON)
+            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f).rarity(Rarity.RARE)
     );
 
     public static final DeferredItem<Item> SOUL_DEVOURER = ITEMS.registerItem(
@@ -53,27 +53,28 @@ public class ModItems {
     public static final DeferredItem<Item> YORU = ITEMS.registerItem(
             "yoru",
             YoruItem::new,
-            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -3.9f).rarity(Rarity.UNCOMMON)
+            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 1000, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 9F, -3.9f).rarity(Rarity.EPIC)
+                    .component(DataComponents.MINIMUM_ATTACK_CHARGE, 0.80F)
     );
     public static final DeferredItem<Item> KATANA = ITEMS.registerItem(
             "katana",
             KatanaItem::new,
             props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f)
                     .rarity(Rarity.UNCOMMON)
-                    .useCooldown(2.0F)
+                    .useCooldown(3.0F)
     );
     public static final DeferredItem<Item> WAKIZASHI = ITEMS.registerItem(
             "wakizashi",
             WakizashiItem::new,
             props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f)
                     .rarity(Rarity.UNCOMMON)
-                    .useCooldown(2.0F)
+                    .useCooldown(3.0F)
     );
     public static final DeferredItem<Item> WAKIZASHIB = ITEMS.registerItem(
             "wakizashib",
             WakizashiBItem::new,
             props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f)
-                    .rarity(Rarity.UNCOMMON)
-                    .useCooldown(2.0F)
+                    .rarity(Rarity.RARE)
+                    .useCooldown(3.0F)
     );
 }
