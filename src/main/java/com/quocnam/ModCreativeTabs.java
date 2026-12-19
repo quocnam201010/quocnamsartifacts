@@ -23,6 +23,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.YORU.get());
                         output.accept(ModItems.KATANA.get());
                         output.accept(ModItems.WAKIZASHI.get());
+                        output.accept(ModItems.WAKIZASHIB.get());
                     })
                     .build());
 

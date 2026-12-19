@@ -69,4 +69,11 @@ public class ModItems {
                     .rarity(Rarity.UNCOMMON)
                     .useCooldown(2.0F)
     );
+    public static final DeferredItem<Item> WAKIZASHIB = ITEMS.registerItem(
+            "wakizashib",
+            WakizashiBItem::new,
+            props -> props.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 0.0F, 22, ItemTags.IRON_TOOL_MATERIALS), 5F, -2.4f)
+                    .rarity(Rarity.UNCOMMON)
+                    .useCooldown(2.0F)
+    );
 }

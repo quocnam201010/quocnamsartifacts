@@ -15,9 +15,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
 
-public final class WakizashiItem extends Item {
-    private static final double LUNGE_MAGNITUDE = 0.458 * 4.5; // Lunge 4 equivalent
-    private static final int POST_IMPULSE_GRACE_TICKS = 10;
+public class WakizashiItem extends Item {
+    protected static final double LUNGE_MAGNITUDE = 0.458 * 4.5; // Lunge 4 equivalent
+    protected static final int POST_IMPULSE_GRACE_TICKS = 10;
 
     public WakizashiItem(Properties properties) {
         super(properties);
@@ -47,25 +47,28 @@ public final class WakizashiItem extends Item {
         );
 
         if (!level.isClientSide()) {
-            Quaternionf look = player.getLookQuaternion();
-            Vector3d impulse = look.transform(0.0, 0.0, -1.0, new Vector3d())
-                    .mul(1.0, 0.0, 1.0)
-                    .mul(LUNGE_MAGNITUDE);
-            player.addDeltaMovement(new Vec3(impulse.x, impulse.y, impulse.z));
-            if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
-                serverPlayer.syncVelocity = false;
-            } else {
-                player.syncVelocity = true;
-            }
-            player.applyPostImpulseGraceTime(POST_IMPULSE_GRACE_TICKS);
-
-            ItemStack stack = player.getItemInHand(hand);
-            stack.hurtAndBreak(5, player, EquipmentSlot.MAINHAND);
-            player.causeFoodExhaustion(4F);
+            lunge(player, hand);
         }
 
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.SUCCESS;
+    }
+    public void lunge(Player player, InteractionHand hand) {
+        Quaternionf look = player.getLookQuaternion();
+        Vector3d impulse = look.transform(0.0, 0.0, -1.0, new Vector3d())
+                .mul(1.0, 0.0, 1.0)
+                .mul(LUNGE_MAGNITUDE);
+        player.addDeltaMovement(new Vec3(impulse.x, impulse.y, impulse.z));
+        if (player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
+            serverPlayer.syncVelocity = false;
+        } else {
+            player.syncVelocity = true;
+        }
+        player.applyPostImpulseGraceTime(POST_IMPULSE_GRACE_TICKS);
+
+        ItemStack stack = player.getItemInHand(hand);
+        stack.hurtAndBreak(5, player, EquipmentSlot.MAINHAND);
+        player.causeFoodExhaustion(4F);
     }
 }
