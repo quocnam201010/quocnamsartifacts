@@ -39,7 +39,8 @@ public class QuocnamsSandboxClient {
                 List.of(new WeaponHud.ConditionDisplay(SabreItem.MAX_CONDITIONS, SabreItem::countConditions)),
                 ModItems.AQUATIC_SACRED_BLADE.getId(),
                 List.of(
-                        new WeaponHud.ConditionDisplay(AquaticSacredBladeItem.MAX_CONDITIONS, AquaticSacredBladeItem::countConditions)
+                        new WeaponHud.ConditionDisplay(AquaticSacredBladeItem.MAX_CONDITIONS, AquaticSacredBladeItem::countConditions),
+                        new WeaponHud.ConditionDisplay(AquaticSacredBladeItem.MAX_CHARGES, AquaticSacredBladeItem::countCharges)
                 ),
                 ModItems.SOUL_DEVOURER.getId(),
                 List.of(new WeaponHud.ConditionDisplay(SoulDevourerItem.MAX_STACKS, SoulDevourerItem::countStacks)),
