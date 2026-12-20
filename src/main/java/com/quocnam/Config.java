@@ -17,6 +17,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    public static final ModConfigSpec.BooleanValue VERIFY_CACHED_PACK = BUILDER
+            .comment("Whether to verify cached/temp Majestica pack SHA512")
+            .define("verifyCachedPack", true);
     public static final ModConfigSpec.BooleanValue LOG_DIRT_BLOCK = BUILDER
             .comment("Whether to log the dirt block on common setup")
             .define("logDirtBlock", true);

@@ -1,5 +1,6 @@
 package com.quocnam.client.majestica;
 
+import com.quocnam.Config;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import java.io.IOException;
@@ -34,7 +35,8 @@ final class MajesticaAssets {
 
     static boolean validCache(Path path) {
         try {
-           return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE && hash(path).equals(CACHE_HASH);
+            return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE
+                    && (!Config.VERIFY_CACHED_PACK.getAsBoolean() || hash(path).equals(CACHE_HASH));
         } catch (IOException ignored) {
             return false;
         }
