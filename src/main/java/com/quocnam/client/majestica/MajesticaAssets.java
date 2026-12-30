@@ -1,6 +1,7 @@
 package com.quocnam.client.majestica;
 
 import com.quocnam.Config;
+import com.quocnam.QuocnamsArtifacts;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import java.io.IOException;
@@ -31,12 +32,23 @@ final class MajesticaAssets {
             new Weapon("soul_devourer", "soul_collector"),
             new Weapon("yoru", "yoru"),
             new Weapon("wakizashi", "wakizashi"),
+            new Weapon("excalibur", "excalibur_ani"),
             new Weapon("katana", "katana"));
 
     static boolean validCache(Path path) {
         try {
-            return Files.isRegularFile(path) && Files.size(path) < INPUT_SIZE
-                    && (!Config.VERIFY_CACHED_PACK.getAsBoolean() || hash(path).equals(CACHE_HASH));
+            if (!Files.isRegularFile(path) || Files.size(path) >= INPUT_SIZE) {
+                return false;
+            }
+            if (!Config.VERIFY_CACHED_PACK.getAsBoolean()) {
+
+                QuocnamsArtifacts.LOGGER.info("VERIFY_CACHED_PACK is disabled.");
+                return true;
+            }
+            String actualHash = hash(path);
+            QuocnamsArtifacts.LOGGER.info("Verifying Majestica pack {}", path);
+            QuocnamsArtifacts.LOGGER.info("SHA-512 = {}", actualHash);
+            return actualHash.equals(CACHE_HASH);
         } catch (IOException ignored) {
             return false;
         }
@@ -143,7 +155,7 @@ final class MajesticaAssets {
         out.closeEntry();
     }
 
-    private static String hash(Path file) throws IOException {
+    static String hash(Path file) throws IOException {
         try (var input = Files.newInputStream(file)) {
             return DigestUtils.sha512Hex(input);
         }

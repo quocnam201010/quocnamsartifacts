@@ -17,6 +17,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.resource.JarContentsPackResources;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
@@ -39,8 +40,15 @@ public final class MajesticaPack {
         if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
         event.addRepositorySource(accept -> {
             Pack.ResourcesSupplier resources;
-            if (!skipped && MajesticaAssets.validCache(cache())) {
-                resources = new FilePackResources.FileResourcesSupplier(cache());
+            Path cachePath = cache();
+            if (!skipped && MajesticaAssets.validCache(cachePath)) {
+                try {
+                    QuocnamsArtifacts.LOGGER.info("Loading cached Majestica pack {}", cachePath);
+                    QuocnamsArtifacts.LOGGER.info("SHA-512 = {}", MajesticaAssets.hash(cachePath));
+                } catch (IOException e) {
+                    QuocnamsArtifacts.LOGGER.warn("Could not compute SHA-512 for cached Majestica pack {}", cachePath, e);
+                }
+                resources = new FilePackResources.FileResourcesSupplier(cachePath);
             } else {
                 var jar = ModList.get().getModFileById(QuocnamsArtifacts.MODID).getFile().getContents();
                 resources = new JarContentsPackResources.JarContentsResourcesSupplier(jar, "majestica_fallback");
