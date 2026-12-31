@@ -6,7 +6,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
@@ -15,7 +14,7 @@ public final class WakizashiBItem extends WakizashiItem {
 
 
     public WakizashiBItem(Properties properties) {
-        super(properties, Rarity.RARE);
+        super(properties);
     }
 
 
