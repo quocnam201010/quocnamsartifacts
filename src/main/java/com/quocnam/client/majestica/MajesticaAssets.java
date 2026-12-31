@@ -23,7 +23,7 @@ import java.util.zip.ZipOutputStream;
 
 final class MajesticaAssets {
     private static final String INPUT_HASH = "ee0ba3556e197cdfa1354363c59d58774dd465f453606e585e91907ed049573ae9cd3b82951cc32b56439dc125ef3a80efe6f98fb487d08d81b316028efcbb36";
-    private static final String CACHE_HASH = "bb1730196eefe7f040dfbc2fad1cf9f317206eba6646871999596cf2ee965a14e8830d2d7e711dade52cb50a377fe882851854a5bea424c09986165ef0d85016";
+    private static final String CACHE_HASH = "2bad65bd40b4ea75af3beec96e45ebc640d009699bb04b90f7d3c7ee30976d2b7a72277596ef2e3649f9c84af5880ebb32114fd588e7c90bc745fa5efb953b39";
     private static final long INPUT_SIZE = 2097738;
     private record Weapon(String model, String texture) {}
     private static final List<Weapon> WEAPONS = List.of(
