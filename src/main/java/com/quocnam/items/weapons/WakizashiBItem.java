@@ -1,5 +1,6 @@
 package com.quocnam.items.weapons;
 
+import com.quocnam.QuocnamsArtifacts;
 import com.quocnam.vfx.ParticleVfxHelper;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -54,6 +55,7 @@ public final class WakizashiBItem extends WakizashiItem {
         );
 
         if (level instanceof ServerLevel serverLevel) {
+            QuocnamsArtifacts.LOGGER.info("Huss!");
             lunge(player, hand);
             ParticleVfxHelper.particleVfx(
                     serverLevel,

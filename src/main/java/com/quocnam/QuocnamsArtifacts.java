@@ -1,5 +1,8 @@
 package com.quocnam;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -77,5 +80,19 @@ public class QuocnamsArtifacts {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
+    }
+    @SubscribeEvent
+    public void onEntityTick(EntityTickEvent.Pre event) {
+        if (event.getEntity() instanceof Player player
+                && player.level() instanceof ServerLevel) {
+            LOGGER.info("Pre Tick!");
+        }
+    }
+    @SubscribeEvent
+    public void onEntityTick(EntityTickEvent.Post event) {
+        if (event.getEntity() instanceof Player player
+                && player.level() instanceof ServerLevel) {
+            LOGGER.info("Post Tick!");
+        }
     }
 }

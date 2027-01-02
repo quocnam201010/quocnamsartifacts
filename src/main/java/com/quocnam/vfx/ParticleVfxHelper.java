@@ -35,13 +35,12 @@ public final class ParticleVfxHelper {
         if (repeatCount <= 0) {
             return;
         }
-        action.accept(level, target);
 
         if (repeatCount > 1) {
             int nextTick = level.getServer().getTickCount() + intervalTicks;
             ACTIVE_EFFECTS
                     .computeIfAbsent(target.getUUID(), id -> new ArrayList<>())
-                    .add(new ActiveVfx(repeatCount - 1, intervalTicks, nextTick, action));
+                    .add(new ActiveVfx(repeatCount, intervalTicks, nextTick, action));
         }
     }
 
