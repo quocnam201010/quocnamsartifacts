@@ -27,7 +27,7 @@ public final class WakizashiBItem extends WakizashiItem {
 
 
     public WakizashiBItem(Properties properties) {
-        super(properties, Rarity.RARE);
+        super(properties);
     }
 
 
