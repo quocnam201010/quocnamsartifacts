@@ -20,6 +20,11 @@ public class Config {
     public static final ModConfigSpec.BooleanValue VERIFY_CACHED_PACK = BUILDER
             .comment("Whether to verify cached or temp Majestica pack SHA512")
             .define("verifyCachedPack", true);
+    public static final ModConfigSpec.BooleanValue LOG_DEBUG = BUILDER
+            .comment("Whether to log debug infos")
+            .define("logDebug", false);
+
+
     public static final ModConfigSpec.BooleanValue LOG_DIRT_BLOCK = BUILDER
             .comment("Whether to log the dirt block on common setup")
             .define("logDirtBlock", true);

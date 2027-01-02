@@ -72,7 +72,7 @@ public final class ParticleVfxHelper {
                             zSpread,
                             speed
                     );
-                    QuocnamsArtifacts.LOGGER.info(String.valueOf(entity.position()));
+                    QuocnamsArtifacts.log(String.valueOf(entity.position()));
                 }
         );
     }

@@ -55,7 +55,6 @@ public final class WakizashiBItem extends WakizashiItem {
         );
 
         if (level instanceof ServerLevel serverLevel) {
-            QuocnamsArtifacts.LOGGER.info("Huss!");
             lunge(player, hand);
             ParticleVfxHelper.particleVfx(
                     serverLevel,

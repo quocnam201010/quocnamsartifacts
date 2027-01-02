@@ -75,24 +75,30 @@ public class QuocnamsArtifacts {
         }
     }
 
+    public static void log(String msg) {
+        if (Config.LOG_DEBUG.getAsBoolean()) {
+            LOGGER.info(msg);
+        }
+    }
+
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
-        LOGGER.info("HELLO from server starting");
+        log("HELLO from server starting");
     }
     @SubscribeEvent
     public void onEntityTick(EntityTickEvent.Pre event) {
         if (event.getEntity() instanceof Player player
                 && player.level() instanceof ServerLevel) {
-            LOGGER.info("Pre Tick!");
+            log("Pre Tick!");
         }
     }
     @SubscribeEvent
     public void onEntityTick(EntityTickEvent.Post event) {
         if (event.getEntity() instanceof Player player
                 && player.level() instanceof ServerLevel) {
-            LOGGER.info("Post Tick!");
+            log("Post Tick!");
         }
     }
 }
